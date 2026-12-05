@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NayeemPDF</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><meta name="theme-color" content="#0e1a24">
+<link rel="stylesheet" href="style.css"></head><body>
+<header>Nayeem<span>PDF</span></header>
+<main>
+<section id="home">
+ <div class="row"><button class="p" id="cam">Scan with camera</button><button id="gal">Add from gallery</button></div>
+ <input type="file" id="fc" accept="image/*" capture="environment" hidden>
+ <input type="file" id="fg" accept="image/*" multiple hidden>
+ <div class="row"><select id="flt"><option value="bw">Black &amp; white (clean)</option><option value="gray">Grayscale</option><option value="color">Color boost</option><option value="none">Original</option></select></div>
+ <div id="list"></div><p class="empty" id="empty">No pages yet. Scan or add a photo.</p>
+ <div id="exp" class="hide"><div class="row"><input type="text" id="name" placeholder="File name"></div>
+ <div class="row"><button class="p" id="save">Save PDF</button><button id="share" class="hide">Share</button><button id="clear">Clear all</button></div></div>
+</section>
+<section id="edit" class="hide">
+ <canvas id="ed"></canvas><p class="empty" style="padding:8px 0">Drag the corners to fit the page edges.</p>
+ <div class="row"><button id="auto">Auto-detect</button><button id="skip">Cancel</button><button class="p" id="done">Crop &amp; add</button></div>
+</section></main>
+<script src="scanner.js"></script><script src="pdfwriter.js"></script><script src="app.js"></script></body></html>
