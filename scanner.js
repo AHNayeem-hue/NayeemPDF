@@ -39,7 +39,7 @@ for(let ch=0;ch<3;ch++)out[o+ch]=data[p+ch]*(1-fx)*(1-fy)+data[p+4+ch]*fx*(1-fy)
 return{data:out,width:ow,height:oh}}
 // mode: none | color | gray | bw  (modifies img in place)
 function enhance(img,mode){if(mode==='none')return img;const{data:d,width:w,height:h}=img,n=w*h,g=gray(d,n);
-if(mode==='bw'){const I=new Float64Array((w+1)*(h+1));for(let y=0;y<h;y++){let r=0;for(let x=0;x<w;x++){r+=g[y*w+x];I[(y+1)*(w+1)+x+1]=I[y*(w+1)+x+1]+r}}
+if(mode==='bw'){const I=new Int32Array((w+1)*(h+1));for(let y=0;y<h;y++){let r=0;for(let x=0;x<w;x++){r+=g[y*w+x];I[(y+1)*(w+1)+x+1]=I[y*(w+1)+x+1]+r}}
 const s=Math.max(15,w>>4),T=0.12;
 for(let y=0;y<h;y++){const y1=Math.max(0,y-s),y2=Math.min(h-1,y+s);for(let x=0;x<w;x++){const x1=Math.max(0,x-s),x2=Math.min(w-1,x+s),cnt=(x2-x1+1)*(y2-y1+1),
 sum=I[(y2+1)*(w+1)+x2+1]-I[y1*(w+1)+x2+1]-I[(y2+1)*(w+1)+x1]+I[y1*(w+1)+x1],v=g[y*w+x]*cnt<=sum*(1-T)?0:255,o=4*(y*w+x);d[o]=d[o+1]=d[o+2]=v}}return img}
